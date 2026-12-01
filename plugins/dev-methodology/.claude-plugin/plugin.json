@@ -1,0 +1,8 @@
+{
+  "name": "dev-methodology",
+  "version": "1.0.0",
+  "description": "Before building or reviewing a skill, hook, plugin or automation for colleagues: check it builds on the crm-field-core baseline and the Vault plugins, pick the right layer, and keep the human as the decision-maker.",
+  "author": { "name": "AI Champion" },
+  "license": "MIT",
+  "keywords": ["veeva", "services", "methodology", "skills"]
+}

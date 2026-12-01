@@ -41,6 +41,7 @@ Each plugin works on its own. Each mod that draws above the prompt adds its own 
 | `statusline` | Terminal status line script that hands the context % to the `cache-keeper` band. Without it the terminal context bar is empty (VS Code falls back to the chat's own usage). If you already have a status line, setup leaves it alone: call `~/.claude/statusline-command.sh` from yours. |
 | `vault-triage` | Skill `/vault-triage:triage`: describe a Vault CRM issue and it investigates read-only (vault CLI, VQL, config, docs) to a root cause with evidence, impact, and a Zendesk product-support draft if Veeva must answer. Vault CRM only, customer-neutral. A built-in guard blocks any write while it runs. Needs the `vault` CLI. |
 | `humanizer` | Skill `humanizer:humanizer`: rewrites AI-sounding prose for customer-facing drafts. Vendored from blader/humanizer 4.0.0 (MIT). |
+| `dev-methodology` | Skill `dev-methodology:dev-methodology`: fires when you build or review a skill, hook or automation for colleagues. Checks it builds on `crm-field-skills` and the Vault plugins, picks the right layer (baseline, project add-on, upstream) and keeps the consultant as decision-maker. Not part of the `ai-champion` bundle; install it on its own. |
 | `veeva-vault-permissions` | Skill: can user X read/edit/create/delete an object or field, and which security profile or permission set grants it. Read-only, through the signed-in `vault` CLI. |
 
 ## Maintainer notes

@@ -44,6 +44,11 @@
       "name": "humanizer",
       "source": "./plugins/humanizer",
       "description": "Skill humanizer:humanizer: rewrites AI-sounding prose for customer-facing drafts (vendored from blader/humanizer 4.0.0, MIT)"
+    },
+    {
+      "name": "dev-methodology",
+      "source": "./plugins/dev-methodology",
+      "description": "Skill dev-methodology:dev-methodology: before building or reviewing a skill or automation for colleagues, check it builds on the crm-field-core baseline and Vault plugins, pick the right layer, keep the human deciding"
     }
   ]
 }
