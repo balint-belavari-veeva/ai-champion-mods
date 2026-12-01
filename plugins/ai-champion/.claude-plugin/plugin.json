@@ -1,6 +1,6 @@
 {
   "name": "ai-champion",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Install everything: depends on all other ai-champion-mods plugins. Run /ai-champion:setup once afterwards for auto-update and the status line.",
   "author": {
     "name": "AI Champion"
@@ -13,6 +13,7 @@
     "statusline",
     "veeva-vault-permissions",
     "vault-triage",
-    "humanizer"
+    "humanizer",
+    "dev-methodology"
   ]
 }

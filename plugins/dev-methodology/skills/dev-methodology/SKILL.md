@@ -5,7 +5,7 @@ description: Use before creating, editing or reviewing a skill, hook, plugin, sc
 
 # Dev methodology: build on the baseline
 
-1. Read `${CLAUDE_SKILL_DIR}/METHODOLOGY.md`. It holds the pipeline, the layer split and the rules for layering custom skills on the baseline.
+1. Read `${CLAUDE_SKILL_DIR}/METHODOLOGY.md` (the layer split and the rules for layering custom skills on the baseline). It points to `${CLAUDE_SKILL_DIR}/CONSULTANT-STANDARDS.md` (the pipeline and loop the consultant follows); read that too if you don't already know the pipeline. If a colleague asks how the Vault, Git and Claude workflow works, answer from CONSULTANT-STANDARDS.md, not the builder file.
 2. Answer these before writing anything, in one short message to the user:
    - Does the baseline (`crm-field-core`, `vault*` plugins) already do this? Name the skill.
    - Which layer is it: project add-on (owned by that project's leaders; involve them), shared with colleagues, or upstream?

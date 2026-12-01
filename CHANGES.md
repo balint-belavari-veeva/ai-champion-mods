@@ -1,5 +1,7 @@
 # Changelog
-- dev-methodology 1.0.0 (new): skill that fires before building or reviewing a skill, hook or automation for colleagues; carries the pipeline and layering method (crm-field-skills as the base plugin). Standalone, not bundled by `ai-champion`.
+- ai-champion 1.4.0: the bundle now also depends on `dev-methodology` 1.1.0, so every colleague gets `CONSULTANT-STANDARDS.md` and the builder skill.
+- dev-methodology 1.1.0: the method is split in two. `CONSULTANT-STANDARDS.md` is the plain-language standard for every consultant (pipeline, loop, where to make a change, undo ladder, dry-run checks); `METHODOLOGY.md` is now the builder doc (layers, layering rules, rules for what you build, new rule 7: design for the newcomer).
+- dev-methodology 1.0.0 (new): skill that fires before building or reviewing a skill, hook or automation for colleagues; carries the pipeline and layering method (crm-field-skills as the base plugin).
 - ai-champion 1.3.0, humanizer 1.0.0 (new): humanizer 4.0.0 vendored from blader/humanizer (MIT, licence in plugin folder), so colleagues get the skill with the bundle instead of a separate install. ai-champion now depends on it.
 - vault-login 1.0.2: the sign-in button reads `log in` (was `log in (browser picks the Vault)`) and `log in again` (was `log in again (browser)`).
 - vault-login 1.0.1: "log in" did nothing. `vault login` defaults to `--scope shell`, and the mod runs with no shell, so the CLI exited at once with "no shell found to keep this login in" (the picker showed "Failed" only if the pane was open). Both login calls now pass `--scope global`. Note: the 2.10.1 "tested by hand with </dev/null" note no longer holds on CLI 26.46 (build 833); the scope default is what changed the outcome.
