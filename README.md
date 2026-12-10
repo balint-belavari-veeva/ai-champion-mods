@@ -49,5 +49,5 @@ Each plugin works on its own. Each mod that draws above the prompt adds its own 
 - Bump the plugin's `version` in `.claude-plugin/plugin.json` and log it in `CHANGES.md` for every release, or colleagues get no update.
 - `bash install.sh` installs from this folder (local development; refreshes the status line script). Validate with `claude plugin validate --strict plugins/<name>`.
 - One hooks module per plugin (engine rule), so `cache-keeper`, `handoff` and `vault-login` are separate plugins. Several plugins can hook the same event and each draws its own row above the prompt.
-- Publishing: `git subtree push --prefix=projects/ai-champion/ai-champion-mods <remote> main` from `claude-home`.
+- Source: this repo's `main`. Change it by pull request; installed copies update through the marketplace's autoUpdate.
 - Changelog: `CHANGES.md`.
