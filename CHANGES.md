@@ -1,4 +1,5 @@
 # Changelog
+- dev-methodology 1.2.0: `METHODOLOGY.md` gets a "Skill authoring standard" section from Anthropic's skill best-practices and enterprise guides (frontmatter limits, description rules, 500-line body, one-level references, three evals, security read before colleagues get a skill). `SKILL.md` step 6 points to it.
 - ai-champion 1.4.0: the bundle now also depends on `dev-methodology` 1.1.0, so every colleague gets `CONSULTANT-STANDARDS.md` and the builder skill.
 - dev-methodology 1.1.0: the method is split in two. `CONSULTANT-STANDARDS.md` is the plain-language standard for every consultant (pipeline, loop, where to make a change, undo ladder, dry-run checks); `METHODOLOGY.md` is now the builder doc (layers, layering rules, rules for what you build, new rule 7: design for the newcomer).
 - dev-methodology 1.0.0 (new): skill that fires before building or reviewing a skill, hook or automation for colleagues; carries the pipeline and layering method (crm-field-skills as the base plugin).
