@@ -15,6 +15,6 @@ description: Use before creating, editing or reviewing a skill, hook, plugin, sc
 3. `crm-field-skills` is the base plugin: a skill that runs `vault` loads `crm-field-core:field-notes` first. Exception: if the project's `CLAUDE.md` says its colleagues don't have the plugin yet, add no dependency (design the seam, add it later).
 4. If it ends in a Vault config change, hand off to `/crm-field-core:design`; don't build a parallel loop.
 5. If it is a contribution to `Veeva-Services/crm-field-skills`, follow its `CONTRIBUTING.md` and `docs/decisions/`.
-6. Pair with `skill-creator` for how to write the skill; this skill decides whether and where.
+6. Pair with `skill-creator` for how to write the skill; this skill decides whether and where. Check the skill against "Skill authoring standard" in `METHODOLOGY.md` (frontmatter, description, size, evals, security read) before it goes to colleagues.
 
 Push back if the answer is "rebuild something the baseline has".

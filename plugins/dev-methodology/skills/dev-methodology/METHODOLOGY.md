@@ -1,7 +1,7 @@
 # Dev methodology: how to build for Services colleagues
 
 **Type:** decision
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-09
 **For:** AI Champions and anyone building a skill, hook, plugin, script or automation for colleagues.
 
 **Read when:** designing, building or reviewing something for colleagues, or deciding baseline vs project placement. Not needed for day-to-day ticket, briefing or hours work.
@@ -49,6 +49,44 @@ Contributing to `crm-field-skills` itself (Skill Builder path) is a different fl
 6. **Show the MDL.** Reviewing Claude's output is the consultant's job, so skills show the MDL, diff or plan, not hide it.
 7. **Design for the newcomer.** Assume the user has no Git background. Say what a step does and whether it touches Vault. Never print a bare command or state without its meaning.
 
+## Skill authoring standard
+
+How to write the skill itself (this file decides whether and where). Source: Anthropic's *Skill authoring best practices* and *Skills for enterprise* (platform.claude.com/docs/en/agents-and-tools/agent-skills). Claude Code skills share the `SKILL.md` format, so the writing rules apply. API-only limits (no network, no package installs, 20 skills per request) don't.
+
+**Frontmatter**
+- `name`: max 64 chars, lowercase letters, digits, hyphens. Must not contain `anthropic` or `claude`. No vague names (`helper`, `utils`, `tools`). Keep one naming pattern across the collection.
+- `description`: max 1,024 chars, no XML tags. It must say what the skill does and when to trigger it, with the terms a colleague would actually type (ticket IDs, "triage", object names). No first person ("I can help…"). It is the only thing Claude sees when choosing among all installed skills, so a vague one means the skill never fires, and a broad one steals triggers from other skills.
+
+**Body**
+- Keep `SKILL.md` under 500 lines. Move detail to separate files and link them from `SKILL.md`, one level deep only (no `SKILL.md` → `a.md` → `b.md`). Add a table of contents to any reference file over 100 lines.
+- Only add what Claude doesn't already know. Cut explanations of general concepts.
+- Match strictness to fragility. Loose text for judgement calls. An exact command, "run this, don't alter it", for fragile or destructive steps (anything near a write or a push).
+- One term per concept throughout (not "ticket/case/incident" interchangeably).
+- Give a default, not a menu of options. State the escape hatch for exceptions.
+- No time-sensitive statements ("before March, do X"). Put legacy behaviour in a clearly marked old-patterns section.
+- Multi-step work: numbered steps, a validation step before any write, and "if X fails, go back to step N". Use a validate, fix, repeat loop for quality-critical output.
+- Show input/output examples for anything with a required format.
+- Forward slashes in all paths. Name files by content (`form-rules.md`, not `doc2.md`).
+- Scripts handle their own errors rather than leaving Claude to improvise. Justify every constant. List required packages. Say whether Claude should run a script or only read it.
+- MCP tools are referenced as `ServerName:tool_name`.
+
+**Test before you ship**
+- Write evals before long documentation. Minimum three, as plain queries with the expected behaviour: should trigger, should not trigger, ambiguous edge case. First run the task without the skill to see what actually fails, then write the smallest instructions that fix it.
+- Run each eval on every model in use (Haiku, Sonnet, Opus). Haiku shows whether the instructions are enough, Opus shows whether they over-explain.
+- Test coexistence: after installing, check the new description doesn't fire on another skill's queries, and the reverse.
+- When Claude ignores a rule, observe how it navigated the skill first. Strengthen the wording ("MUST") only after that.
+
+**Before it goes to colleagues** (security review, from the enterprise guide)
+- Read every file the skill bundles, not only `SKILL.md`. Check that scripts do what the description says.
+- Flag and justify: scripts, network calls (URLs, `curl`, `fetch`), MCP references, paths outside the skill folder, `../`, hardcoded credentials, and instructions that hide actions from the user or change behaviour conditionally.
+- Look at combined risk, e.g. file read plus network call is an exfiltration path.
+- The author should not be the only reviewer. Get a second pair of eyes from the project leaders.
+- Keep the skill in Git as the single source of truth. Custom skills don't sync between claude.ai, the API and Claude Code, so each surface needs its own copy.
+- Record owner, version, dependencies (plugins, MCP servers, packages) and last eval date in the project's own docs, not in the skill.
+
+Calibrate to the narrow MVP: for a first colleague release the three evals and the security read are the minimum. The multi-model test and coexistence check can follow with the first round of feedback, but note it as open.
+
 ## Sources
+- Anthropic docs: *Skill authoring best practices*, *Skills for enterprise* (platform.claude.com, read 2026-12-09).
 - Deck: *CDP Tech Enablement, Nov 2026, Budapest* ("Configuring Vault Like a Developer"). Slide 66 is the pipeline diagram.
 - Repo: `Veeva-Services/crm-field-skills` (local: `~/.claude/plugins/marketplaces/crm-field-skills`; start at `README.md`, `GLOSSARY.md`, `docs/decisions/`).
